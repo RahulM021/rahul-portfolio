@@ -1,0 +1,10 @@
+{
+  "name": "rahul-portfolio",
+  "version": "1.0.0",
+  "description": "Personal portfolio for Rahul — software engineer",
+  "private": true,
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve . -l 3000"
+  }
+}
