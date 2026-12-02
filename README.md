@@ -1,15 +1,27 @@
-# Rahul M — Portfolio
+# rahul-portfolio
 
-Personal portfolio site for Rahul M, software engineer.
+Personal portfolio of Rahul Maheshwad, Software Engineer at Zebra Technologies.
 
-## Local development
+Skills are drawn as the layers of a full stack: filled where I use them daily at work, dashed where I am learning.
+
+Built with Angular 22 (standalone components, signals, OnPush, new control flow) and SCSS.
+No UI library; the grid is plain HTML tables.
+
+## Run locally
 
 ```bash
-npm run dev
+npm install
+npm start          # http://localhost:4200
+npm test -- --watch=false
+npm run build      # output in dist/rahul-portfolio/browser
 ```
 
-Opens a static server at http://localhost:3000.
+## Edit content
 
-## Deploy
+All text lives in `src/app/data/profile.ts`.
+To add a project, push an entry to `PROJECTS`; it appears as a new card.
 
-This project is configured for Vercel static hosting.
+## Deploy on Vercel
+
+Framework preset: Angular. Build command `npm run build`,
+output directory `dist/rahul-portfolio/browser` (also set in `vercel.json`).
