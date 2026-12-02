@@ -1,0 +1,82 @@
+/* Design tokens.
+   IDEA: "full stack" drawn literally: skills as the layers of a stack, filled where used at work, dashed where being learned.
+   COLOUR: deep teal field, white paper, saffron for the one call to action and the learning layers.
+   TYPE: Schibsted Grotesk only, heavy for the name, regular for reading. */
+:root {
+  color-scheme: light dark;
+  --teal: light-dark(#0b4f4c, #0a3d3b);
+  --teal-deep: light-dark(#073634, #052625);
+  --teal-text: light-dark(#0b6a65, #6fd3c8);
+  --on-teal: #f2fbf9;
+  --saffron: #f5b72f;
+  --paper: #ffffff;
+  --mist: #e3f1ee;
+  --ink-fixed: #14211f;
+  --bg: light-dark(#ffffff, #0e1716);
+  --card: light-dark(#ffffff, #142220);
+  --mist-ui: light-dark(#e3f1ee, #1d3230);
+  --ink: light-dark(#14211f, #e6f1ef);
+  --soft: light-dark(#4f5f5c, #9fb3af);
+  --line: light-dark(#d6e2df, #253836);
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 'Schibsted Grotesk', system-ui, sans-serif;
+  overflow-x: clip;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 10;
+  padding: 10px 16px;
+  background: var(--saffron);
+  color: var(--ink-fixed);
+  &:focus {
+    top: 16px;
+  }
+}
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-inline: max(5vw, 18px);
+}
+.band {
+  padding-block: clamp(48px, 7vw, 96px);
+}
+h2.sec {
+  margin: 0 0 8px;
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+p.lead {
+  max-width: 60ch;
+  margin: 0 0 32px;
+  color: var(--soft);
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

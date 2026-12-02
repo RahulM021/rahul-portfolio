@@ -1,0 +1,49 @@
+<header class="hero">
+  <nav class="bar wrap" aria-label="Main">
+    <a class="me" href="#top">{{ p.name }}</a>
+    <ul>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#background">Background</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="wrap split">
+    <div class="intro">
+      <h1 id="top">{{ p.name }}</h1>
+      <p class="title">{{ p.title }} at {{ p.company }}, Bengaluru</p>
+      <p class="lede">{{ p.intro }}</p>
+      <div class="actions">
+        <a class="btn primary" [href]="'mailto:' + p.email">Email me</a>
+        <a class="btn" [href]="p.github" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" [href]="p.linkedin" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+
+    <section id="skills" class="stack" aria-labelledby="skills-title">
+      <div class="stack-head">
+        <h2 id="skills-title">My stack</h2>
+        <p class="legend">
+          <span class="key work">Used daily at work</span>
+          <span class="key learning">Learning now</span>
+        </p>
+      </div>
+      <ol>
+        @for (layer of stack; track layer.name; let i = $index) {
+          <li class="layer" [class.learning]="layer.level === 'learning'" [style.--i]="i">
+            <div class="layer-name">
+              <h3>{{ layer.name }}</h3>
+              <p>{{ layer.role }}</p>
+            </div>
+            <ul class="chips" [attr.aria-label]="layer.name + ' skills'">
+              @for (s of layer.skills; track s) {
+                <li>{{ s }}</li>
+              }
+            </ul>
+          </li>
+        }
+      </ol>
+    </section>
+  </div>
+</header>
