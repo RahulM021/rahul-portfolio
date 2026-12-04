@@ -24,9 +24,10 @@ describe('App', () => {
 
   it('lists projects and links only the ones with code', () => {
     const projects = el.querySelectorAll('#projects .project');
-    expect(projects.length).toBe(3);
+    expect(projects.length).toBe(5);
     expect(el.querySelectorAll('#projects .building a').length).toBe(0);
-    expect(el.querySelector('#projects a')?.getAttribute('href')).toContain('github.com/RahulM021');
+    expect(el.querySelector('#projects a[href*="github.com/RahulM021"]')).not.toBeNull();
+    expect(el.querySelector('#projects a[href*="bilkul-five.vercel.app"]')).not.toBeNull();
   });
 
   it('keeps experience to a short summary', () => {

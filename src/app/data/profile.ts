@@ -87,6 +87,22 @@ export const PROJECTS: Project[] = [
     repoUrl: 'https://github.com/RahulM021/rahul-portfolio',
   },
   {
+    name: 'Bilkul: GST billing',
+    summary:
+      'GST billing for small Indian businesses. CGST, SGST and IGST worked out automatically, UPI payment QR codes, PDF invoices and GST reports. Installable, offline-first, and all data stays on the device.',
+    stack: ['JavaScript', 'IndexedDB', 'PWA', 'PDF generation'],
+    status: 'live',
+    liveUrl: 'https://bilkul-five.vercel.app',
+  },
+  {
+    name: 'Kharcha: expense tracker',
+    summary:
+      'A local-first expense tracker with monthly insights, categories, undoable edits, and PDF and CSV statements. Works offline, installs on phone and desktop, with no sign-up.',
+    stack: ['React', 'TypeScript', 'Vite', 'IndexedDB', 'PWA'],
+    status: 'live',
+    liveUrl: 'https://kharcha-lemon-nine.vercel.app',
+  },
+  {
     name: 'LeetCode practice',
     summary: 'My solutions to data structures and algorithms problems, kept as regular practice.',
     stack: ['Problem solving'],

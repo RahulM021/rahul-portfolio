@@ -8,13 +8,13 @@ import { PROJECTS } from '../../data/profile';
     <section class="band" id="projects" aria-labelledby="projects-title">
       <div class="wrap">
         <h2 class="sec" id="projects-title">Projects</h2>
-        <p class="lead">What I build outside work, in public on GitHub.</p>
+        <p class="lead">What I build outside work.</p>
         <div class="list">
           @for (p of projects; track p.name) {
             <article class="project" [class.building]="p.status === 'building'">
               <div class="top">
                 <h3>{{ p.name }}</h3>
-                <span class="status">{{ p.status === 'live' ? 'On GitHub' : 'In progress' }}</span>
+                <span class="status">{{ p.status === 'building' ? 'In progress' : p.repoUrl ? 'On GitHub' : 'Live' }}</span>
               </div>
               <p>{{ p.summary }}</p>
               <ul class="tags">
